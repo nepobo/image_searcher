@@ -1,0 +1,25 @@
+# ImageSearcher — all Docker settings live here.
+# Usage:
+#   docker compose up -d --build   # build image and start
+#   docker compose logs -f         # follow logs
+#   docker compose down            # stop and remove
+#
+# If ~/.docker files are root-owned (permission denied), prefix commands with:
+#   DOCKER_CONFIG=$HOME/.hermes/cache/scratch/docker-cfg
+
+services:
+  imagesearcher:
+    build: .
+    image: imagesearcher:latest
+    container_name: imagesearcher
+    # UI + API + photo download — one port, no vite/proxy needed.
+    ports:
+      - "8790:8790"
+    volumes:
+      # Downloaded photos and exports persist on the host.
+      - ./photos:/app/photos
+      - ./exports:/app/exports
+    environment:
+      # Bind all interfaces so the port is reachable from outside.
+      HOST: "0.0.0.0"
+    restart: unless-stopped

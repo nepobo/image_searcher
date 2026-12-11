@@ -1,0 +1,7 @@
+node_modules/
+dist/
+spikes/*/out/
+photos/
+exports/
+__pycache__/
+*.tsbuildinfo

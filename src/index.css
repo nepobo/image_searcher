@@ -1,0 +1,282 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f6f7f9;
+  color: #1c1e21;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+input[type="text"],
+input:not([type]),
+input[type="number"] {
+  padding: 8px 10px;
+  border: 1px solid #c9ccd1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+input[type="number"] {
+  width: 72px;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid #c9ccd1;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #eef1f5;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+ul li button {
+  font-weight: 600;
+}
+
+section {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 2px solid #e2e5ea;
+}
+
+section ul li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: #fff;
+  border: 1px solid #e2e5ea;
+  border-radius: 6px;
+}
+
+.download-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.download-bar .hint {
+  color: #8a8f98;
+  font-size: 13px;
+}
+
+.error {
+  color: #b3261e;
+  white-space: pre-wrap;
+  background: #fdecea;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+/* ---- photo grid ---- */
+
+.photo-grid section {
+  margin-top: 16px;
+}
+
+.photo-grid h3 {
+  margin: 12px 0 8px;
+  font-size: 15px;
+  color: #555a63;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.photo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.photo-card {
+  position: relative;
+  margin: 0;
+  border: 1px solid #dfe2e7;
+  border-radius: 8px;
+  background: #fff;
+  overflow: visible;
+}
+
+/* Left rail: checkbox + delete button on the left of the thumbnail.
+   Hides while the image is enlarged (Ctrl + hover). */
+.photo-rail {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 4px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #dfe2e7;
+  border-radius: 6px;
+}
+
+/* Thumbnails; the image scales up to a near-full view only while the
+   card is enlarged (Ctrl + hover, see PhotoGrid). */
+.photo-card img {
+  display: block;
+  width: 170px;
+  height: 128px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+  transition: transform 0.15s ease;
+  transform-origin: top left;
+  background: #eceef1;
+}
+
+/* Must paint above every thumbnail rail (z-index 30): the scaled image
+   overlaps neighbouring cards, whose rails would otherwise show on top. */
+.photo-card.enlarged {
+  z-index: 40;
+}
+
+.photo-card.enlarged img {
+  transform: scale(3.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+}
+
+/* The enlarged photo must stay clean: thumbnail controls hide while the
+   image is scaled up and return on mouse-out. */
+.photo-card.enlarged .photo-rail {
+  display: none;
+}
+
+.photo-rail input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #1c1e21;
+}
+
+.photo-card figcaption {
+  font-size: 11px;
+  color: #6b7078;
+  padding: 4px 6px;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.photo-delete {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #c9ccd1;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.photo-delete:hover {
+  background: #fdecea;
+  border-color: #b3261e;
+  color: #b3261e;
+}
+
+/* ---- group toolbar ---- */
+
+.group-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: #eef4ff;
+  border: 1px solid #d3e0f7;
+  border-radius: 8px;
+}
+
+.group-toolbar .selected-count {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.export-msg {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #e6f4ea;
+  color: #1e7e34;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.grid-empty {
+  color: #8a8f98;
+  font-style: italic;
+}
+
+.grid-hint {
+  margin: 6px 0 10px;
+  font-size: 12px;
+  color: #8a8f98;
+}
+
+/* ---- server status badge ---- */
+
+.server-status {
+  margin: 4px 0 16px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.server-online {
+  background: #e6f4ea;
+  color: #1e7e34;
+}
+
+.server-offline {
+  background: #fdecea;
+  color: #b3261e;
+}
+
+.server-checking {
+  background: #f1f3f5;
+  color: #6b7078;
+}
